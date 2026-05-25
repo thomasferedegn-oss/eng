@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 4 English Interactive Quiz - Collective Nouns & Shared Features</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-indigo-600 rounded-xl text-white shadow-md shadow-indigo-200">
+                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-800 tracking-tight text-base sm:text-lg">Grade 4 English</h1>
+                    <p class="text-xs text-slate-500 font-medium">Interactive Learning System</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button id="tts-global-toggle" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center space-x-1" title="Toggle voice narration assistance">
+                    <i data-lucide="volume-2" class="w-5 h-5" id="tts-icon"></i>
+                    <span class="text-xs font-semibold hidden sm:inline" id="tts-status-text">Narrator Active</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+        <!-- STEP 1: WELCOME & REGISTRATION SCREEN -->
+        <section id="step-registration" class="bg-white rounded-3xl border border-slate-200/80 shadow-xl p-6 sm:p-10 space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full tracking-wide uppercase">Unit Quiz</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">Collective Nouns & Ethiopian Shared Features</h2>
+                <p class="text-sm sm:text-base text-slate-500">Welcome to your interactive assessment! Please provide your student details to activate your custom grading profile and start the quiz.</p>
+            </div>
+
+            <div class="max-w-md mx-auto bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-4 h-4 text-indigo-500"></i> Identity Verification
+                </h3>
+                <div>
+                    <label for="student-name" class="block text-xs font-semibold text-slate-600 mb-1">Full Student Name *</label>
+                    <input type="text" id="student-name" placeholder="e.g. Almaz Kebede" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-sm font-medium">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-xs font-semibold text-slate-600 mb-1">Student Identification Number *</label>
+                    <input type="text" id="student-id" placeholder="e.g. G4-2026/089" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-sm font-medium">
+                </div>
+                <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden flex items-center gap-1">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Please enter both name and student ID to continue.
+                </p>
+            </div>
+
+            <div class="flex justify-center pt-2">
+                <button id="btn-start" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transform active:scale-95 transition-all flex items-center space-x-3 text-base">
+                    <span>Begin Evaluation</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- STEP 2: ACTIVE QUIZ SCREEN -->
+        <section id="step-quiz" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-xl p-5 sm:p-8 flex flex-col min-h-[480px] justify-between space-y-6">
+            <!-- Progress Indicators -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center space-x-3">
+                    <span id="q-number-badge" class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full">Question 1/30</span>
+                    <span id="section-badge" class="text-xs font-semibold text-slate-500">Activity 1: Sentence Context</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="tts-speak-question" class="p-2 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition-colors flex items-center justify-center" title="Hear Question">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    </button>
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-indigo-600 block" id="progress-percentage">0% Done</span>
+                        <div class="w-24 bg-slate-100 h-1.5 rounded-full overflow-hidden mt-0.5">
+                            <div id="progress-bar-fill" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question and Answer Arena -->
+            <div id="quiz-question-container" class="space-y-6 py-2">
+                <!-- Word Bank Card (Dynamically displayed when applicable) -->
+                <div id="question-wordbank-card" class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 hidden">
+                    <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Word Bank (የቃላት ባንክ)
+                    </h4>
+                    <div id="wordbank-list" class="flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <!-- Text Question Prompt -->
+                <div class="space-y-2">
+                    <p id="question-prompt" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">Loading question...</p>
+                    <p id="question-translation" class="text-sm font-medium text-slate-400 italic">translation here...</p>
+                </div>
+
+                <!-- Multiple Choice Answers -->
+                <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <!-- Standardized Multiple Choice Buttons dynamically loaded -->
+                </div>
+
+                <!-- Instant Diagnostic Card -->
+                <div id="instant-feedback" class="hidden rounded-2xl p-4 border transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon-bg" class="p-2 rounded-xl text-white">
+                            <i data-lucide="check" class="w-5 h-5" id="feedback-icon"></i>
+                        </div>
+                        <div class="space-y-1 w-full">
+                            <h4 id="feedback-title" class="font-bold text-sm">Correct Answer!</h4>
+                            
+                            <!-- Bilingual explanations rendered sequentially -->
+                            <div class="space-y-2 text-xs sm:text-sm pt-1 leading-relaxed text-slate-700 border-t border-slate-100 mt-2">
+                                <p id="feedback-desc-en" class="font-medium text-slate-800"></p>
+                                <p id="feedback-desc-am" class="font-medium text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                <button id="btn-back" class="px-5 py-3 border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold rounded-xl transition-all flex items-center space-x-2 text-sm">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>Back</span>
+                </button>
+
+                <div class="flex items-center space-x-2">
+                    <button id="btn-skip" class="px-4 py-3 text-slate-400 hover:text-slate-600 font-semibold text-sm transition-all">
+                        Skip
+                    </button>
+                    <button id="btn-next" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-100 transition-all flex items-center space-x-2 text-sm">
+                        <span id="btn-next-text">Next</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- STEP 3: RESULTS & DASHBOARD SCREEN -->
+        <section id="step-results" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-xl p-6 sm:p-10 space-y-8">
+            <div class="text-center space-y-4">
+                <div class="inline-flex p-4 bg-emerald-50 rounded-full text-emerald-600 shadow-inner">
+                    <i data-lucide="award" class="w-12 h-12"></i>
+                </div>
+                <div class="space-y-1">
+                    <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Quiz Complete!</h2>
+                    <p class="text-slate-500 text-sm">Your results have been processed and certified by the Grading Module.</p>
+                </div>
+            </div>
+
+            <!-- Student Identification Verification Badge -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Examinee Details</h3>
+                    <p class="font-extrabold text-slate-800 text-lg mt-0.5" id="result-student-name">Full Student Name</p>
+                    <p class="text-xs font-semibold text-indigo-600 mt-1 flex items-center gap-1">
+                        <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
+                        ID: <span id="result-student-id">G4-XXXX</span>
+                    </p>
+                </div>
+                <div class="bg-indigo-600 text-white px-5 py-3 rounded-xl flex items-center gap-3 w-full sm:w-auto shadow-md">
+                    <i data-lucide="check-square" class="w-5 h-5 opacity-90"></i>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-widest opacity-70">Total Score</p>
+                        <p class="text-lg font-black"><span id="result-score">0</span> / <span id="result-total">30</span> (<span id="result-percentage">0%</span>)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance breakdown cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4 flex items-center space-x-3">
+                    <div class="p-2.5 bg-emerald-500 rounded-xl text-white">
+                        <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Correct</p>
+                        <p class="text-xl font-bold text-emerald-700" id="stat-correct">0 Questions</p>
+                    </div>
+                </div>
+
+                <div class="bg-rose-50/50 border border-rose-100 rounded-2xl p-4 flex items-center space-x-3">
+                    <div class="p-2.5 bg-rose-500 rounded-xl text-white">
+                        <i data-lucide="thumbs-down" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Incorrect</p>
+                        <p class="text-xl font-bold text-rose-700" id="stat-incorrect">0 Questions</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center space-x-3">
+                    <div class="p-2.5 bg-slate-500 rounded-xl text-white">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Skipped</p>
+                        <p class="text-xl font-bold text-slate-700" id="stat-skipped">0 Questions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Report / Email actions card -->
+            <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 space-y-4">
+                <div class="flex items-start space-x-3">
+                    <div class="p-2 bg-amber-500 rounded-lg text-white mt-0.5">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-amber-800">Submit Scores to Instructor</h4>
+                        <p class="text-xs text-amber-700 leading-relaxed mt-0.5">Your instructor requires direct record verification. Clicking the submission link below will formulate an automatic score report and open your default email program to directly forward results to <strong class="underline font-bold text-amber-900">mesayferedegn2@gmail.com</strong>.</p>
+                    </div>
+                </div>
+                <div class="pt-1 flex flex-col sm:flex-row gap-2">
+                    <button id="btn-email-submission" class="px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl transition-all text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Transmit Certified Grades Now</span>
+                    </button>
+                    <button id="btn-restart-quiz" class="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-xl transition-all text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Re-attempt Evaluation</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Review Module -->
+            <div class="space-y-4">
+                <h3 class="text-sm font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="list-checks" class="w-4 h-4 text-indigo-500"></i> Question & Answer Review
+                </h3>
+                <div id="results-review-list" class="space-y-3">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-400 font-medium">
+            Grade 4 Interactive Learning Suite &copy; 2026. All pedagogical and narrative assets certified.
+        </div>
+    </footer>
+
+    <!-- Narrator Text-to-Speech Audio Stream -->
+    <audio id="tts-audio" class="hidden"></audio>
+
+    <script>
+        // Set API key to empty string as required by runtime configuration
+        const apiKey = "";
+
+        // ---------------------------------------------------------
+        // Pedagogy Question Sets Configured from Document Details
+        // ---------------------------------------------------------
+        const QUESTIONS = [
+            // Activity 1 Questions (1-6)
+            {
+                id: 1,
+                activity: 1,
+                type: "single-choice",
+                prompt: "My aunt gave me a ..................... of crayons.",
+                translation: "አክስቴ የ crayons (የቀለም እርሳሶች) .............. ሰጠችኝ።",
+                options: ["crowd", "pad", "box", "herd", "pack", "colony"],
+                answer: "box",
+                explanation: {
+                    en: "A standard grouping of multiple colored crayons packaged together for consumer use is referred to structurally as a 'box'.",
+                    am: "ለቀለም እርሳሶች (crayons) መያዣ ወይም ስብስብ የምንጠቀምበት ትክክለኛው ቃል 'box' (ሳጥን) ነው።"
+                }
+            },
+            {
+                id: 2,
+                activity: 1,
+                type: "single-choice",
+                prompt: "The ..................... of cows crossed the country road.",
+                translation: "የላሞች .............. የገጠሩን መንገድ አቋርጠው ሄዱ።",
+                options: ["crowd", "pad", "box", "herd", "pack", "colony"],
+                answer: "herd",
+                explanation: {
+                    en: "Large herbivorous mammals, specifically cattle/cows, traveling or feeding as a group are collectively referred to as a 'herd'.",
+                    am: "በቡድን ለሚጓዙ የላሞች ስብስብ ወይም መንጋ 'herd' (መንጋ) የሚለውን ስም እንጠቀማለን።"
+                }
+            },
+            {
+                id: 3,
+                activity: 1,
+                type: "single-choice",
+                prompt: "A ..................... of ants lived under the log.",
+                translation: "የጉንዳኖች .............. ከግንዱ ስር ይኖሩ ነበር።",
+                options: ["crowd", "pad", "box", "herd", "pack", "colony"],
+                answer: "colony",
+                explanation: {
+                    en: "Social insects such as ants build structured, highly integrated communities referred to as a 'colony'.",
+                    am: "ጉንዳኖች በቡድን ሆነው የሚሰሩበትና የሚኖሩበት ማህበረሰብ 'colony' ይባላል።"
+                }
+            },
+            {
+                id: 4,
+                activity: 1,
+                type: "single-choice",
+                prompt: "My little brother got lost in the ..................... of people.",
+                translation: "ታናሽ ወንድሜ በሰዎች .............. ውስጥ ጠፋ።",
+                options: ["crowd", "pad", "box", "herd", "pack", "colony"],
+                answer: "crowd",
+                explanation: {
+                    en: "A large, unorganized gathering of human beings clustered in close physical proximity is designated as a 'crowd'.",
+                    am: "የብዙ ሰዎች ስብስብ ወይም ህዝብ በአንድነት ሲገኙ 'crowd' (ህዝብ/ትርምስ) ተብሎ ይጠራል።"
+                }
+            },
+            {
+                id: 5,
+                activity: 1,
+                type: "single-choice",
+                prompt: "The ..................... of dogs chased the kitten under a car.",
+                translation: "የውሾች .............. ድመቷን እያሳደዱ ከፎቅ መኪና ስር አገቧት።",
+                options: ["crowd", "pad", "box", "herd", "pack", "colony"],
+                answer: "pack",
+                explanation: {
+                    en: "Canines (dogs, wolves) that hunt, roam, or live together in organized hierarchical units are designated as a 'pack'.",
+                    am: "የውሾች ወይም የተኩላዎች ስብስብ በጋራ ሲንቀሳቀሱ 'pack' (መንጋ/ቡድን) ተብለው ይጠራሉ።"
+                }
+            },
+            {
+                id: 6,
+                activity: 1,
+                type: "single-choice",
+                prompt: "My mother wrote the list on a ..................... of paper.",
+                translation: "እናቴ ዝርዝሩን በአንድ የሰነድ/የወረቀት .............. ላይ ጻፈችው።",
+                options: ["crowd", "pad", "box", "herd", "pack", "colony"],
+                answer: "pad",
+                explanation: {
+                    en: "A stack of papers glued together along one edge for easy tearing is named a 'pad' of paper.",
+                    am: "ወረቀቶች በአንድ ላይ ተያይዘው ለጽሕፈት የተዘጋጁበት ማስታወሻ ደብተር 'pad' ይባላል።"
+                }
+            },
+
+            // Activity 2 Questions (7-24)
+            {
+                id: 7,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of players",
+                translation: "የተጫዋቾች (players) ..............",
+                options: ["team", "band", "class", "pack", "troop", "colony"],
+                answer: "team",
+                explanation: {
+                    en: "An organized group of individuals collaborating to compete in a sport or complete a unified task is called a 'team'.",
+                    am: "ለአንድ ስፖርት ወይም የጋራ ዓላማ በአንድነት ለሚሰለፉ ተጫዋቾች 'team' (ቡድን) የሚለው ቃል ይስማማል።"
+                }
+            },
+            {
+                id: 8,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of musicians",
+                translation: "የሙዚቀኞች (musicians) ..............",
+                options: ["band", "team", "class", "flock", "troop", "swarm"],
+                answer: "band",
+                explanation: {
+                    en: "A group of musicians performing instrumental or vocal tracks together is referred to as a 'band'.",
+                    am: "ለሙዚቀኞች ስብስብ የምንጠቀመው ትክክለኛው የእንግሊዝኛ ስያሜ 'band' (የባንድ ስብስብ) ነው።"
+                }
+            },
+            {
+                id: 9,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of grapes",
+                translation: "የወይን ፍሬዎች (grapes) ..............",
+                options: ["bunch", "box", "pack", "flock", "herd", "pad"],
+                answer: "bunch",
+                explanation: {
+                    en: "Fruit growing closely clustered together on a single stem, such as grapes or bananas, is called a 'bunch'.",
+                    am: "በአንድ ላይ ተያይዘው ለሚገኙ የወይን ፍሬዎች ስብስብ 'bunch' (ዘለላ) የሚለውን ቃል እንጠቀማለን።"
+                }
+            },
+            {
+                id: 10,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of students",
+                translation: "የተማሪዎች (students) ..............",
+                options: ["class", "team", "colony", "troop", "band", "flock"],
+                answer: "class",
+                explanation: {
+                    en: "A group of academic students studying or learning together within an educational structure is classified as a 'class'.",
+                    am: "በአንድ ክፍል ውስጥ የሚማሩ ተማሪዎች ስብስብ 'class' (ክፍል) ይባላል።"
+                }
+            },
+            {
+                id: 11,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of lions",
+                translation: "የአንበሶች (lions) ..............",
+                options: ["pride", "herd", "pack", "troop", "school", "colony"],
+                answer: "pride",
+                explanation: {
+                    en: "The specialized collective term for a family unit or social group of lions is a 'pride'.",
+                    am: "የአንበሶች ቤተሰብ ወይም ስብስብ 'pride' (የአንበሳ መንጋ) ተብሎ ይጠራል።"
+                }
+            },
+            {
+                id: 12,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of fish",
+                translation: "የአሳዎች (fish) ..............",
+                options: ["school", "swarm", "colony", "flock", "herd", "pack"],
+                answer: "school",
+                explanation: {
+                    en: "A large group of fish swimming synchronously and coordinated in the water is called a 'school'.",
+                    am: "በውሃ ውስጥ በቅንጅት ለሚዋኙ የዓሳዎች ስብስብ 'school' የሚለውን ቃል እንጠቀማለን።"
+                }
+            },
+            {
+                id: 13,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of bees",
+                translation: "የንቦች (bees) ..............",
+                options: ["swarm", "school", "colony", "flock", "pack", "herd"],
+                answer: "swarm",
+                explanation: {
+                    en: "A large cloud of highly active flying insects, specifically honeybees migrating or nesting, is a 'swarm'.",
+                    am: "በአንድ ላይ ለሚበሩ ብዙ ንቦች ስብስብ 'swarm' (የንብ መንጋ) እንላለን።"
+                }
+            },
+            {
+                id: 14,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of cards",
+                translation: "የካርታዎች (cards) ..............",
+                options: ["pack", "box", "pad", "bunch", "team", "colony"],
+                answer: "pack",
+                explanation: {
+                    en: "A complete structural standard deck or set of playing cards is designated as a 'pack' or a 'deck'.",
+                    am: "የካርታ ጨዋታዎችን ሙሉ ስብስብ 'pack' ወይም 'deck' (የካርታ ቁልል) እንላለን።"
+                }
+            },
+            {
+                id: 15,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of birds",
+                translation: "የአእዋፍ (birds) ..............",
+                options: ["flock", "swarm", "school", "colony", "herd", "pack"],
+                answer: "flock",
+                explanation: {
+                    en: "Birds migrating, flying, or feeding in close association are collectively termed a 'flock'.",
+                    am: "በአንድ ላይ ለሚበሩ ወይም ለሚመገቡ ወፎች ስብስብ 'flock' (የአእዋፍ መንጋ) እንላለን።"
+                }
+            },
+            {
+                id: 16,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of cows",
+                translation: "የላሞች (cows) ..............",
+                options: ["herd", "pack", "flock", "troop", "colony", "pride"],
+                answer: "herd",
+                explanation: {
+                    en: "As established, multiple bovines (cattle, cows) in association are structurally called a 'herd'.",
+                    am: "ለላሞች መንጋ 'herd' የሚለው ስያሜ ትክክል ነው።"
+                }
+            },
+            {
+                id: 17,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of monkeys",
+                translation: "የዝንጀሮዎች / ጦጣዎች (monkeys) ..............",
+                options: ["troop", "pack", "herd", "flock", "school", "colony"],
+                answer: "troop",
+                explanation: {
+                    en: "Primates, such as monkeys and chimpanzees, form closely organized groups known as a 'troop'.",
+                    am: "ለጦጣዎችና ዝንጀሮዎች ስብስብ 'troop' የሚለውን የእንግሊዝኛ ቃል እንጠቀማለን።"
+                }
+            },
+            {
+                id: 18,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of crayons",
+                translation: "የ crayons ..............",
+                options: ["box", "pad", "pack", "bunch", "team", "colony"],
+                answer: "box",
+                explanation: {
+                    en: "Coloring crayons are typically stored and bought inside a structural cardboard 'box'.",
+                    am: "ለ crayons የቀለም እርሳሶች 'box' (ሳጥን) ትክክለኛው ቃል ነው።"
+                }
+            },
+            {
+                id: 19,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of cows (repeated verification)",
+                translation: "የላሞች (ድጋሚ ማረጋገጫ) ..............",
+                options: ["herd", "pack", "colony", "flock", "pride", "school"],
+                answer: "herd",
+                explanation: {
+                    en: "This reinforces structural recall: cattle/cows are universally addressed as a 'herd'.",
+                    am: "ላሞች መንጋ በመሆናቸው 'herd' የሚለው ቃል ይደገማል።"
+                }
+            },
+            {
+                id: 20,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of ants (repeated verification)",
+                translation: "የጉንዳኖች (ድጋሚ ማረጋገጫ) ..............",
+                options: ["colony", "pack", "troop", "school", "swarm", "pad"],
+                answer: "colony",
+                explanation: {
+                    en: "Ants live in high-density organized nests. The proper term is a 'colony'.",
+                    am: "ለጉንዳኖች ማህበረሰብ የሚስማማው ቃል 'colony' ነው።"
+                }
+            },
+            {
+                id: 21,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of people",
+                translation: "የሰዎች ..............",
+                options: ["crowd", "colony", "pack", "team", "band", "class"],
+                answer: "crowd",
+                explanation: {
+                    en: "A mass gathering of human observers or pedestrians is known as a 'crowd'.",
+                    am: "ለሰዎች ትርምስና ስብስብ 'crowd' የሚለውን ቃል እንጠቀማለን።"
+                }
+            },
+            {
+                id: 22,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of dogs (repeated verification)",
+                translation: "የውሾች (ድጋሚ ማረጋገጫ) ..............",
+                options: ["pack", "herd", "troop", "flock", "colony", "pride"],
+                answer: "pack",
+                explanation: {
+                    en: "A group of social, wild, or domestic canids is referred to as a 'pack'.",
+                    am: "የውሾች ቡድን 'pack' በመባል ይታወቃል።"
+                }
+            },
+            {
+                id: 23,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of paper (repeated verification)",
+                translation: "የወረቀቶች (ድጋሚ ማረጋገጫ) ..............",
+                options: ["pad", "box", "pack", "bunch", "team", "colony"],
+                answer: "pad",
+                explanation: {
+                    en: "A set of writing sheet materials is called a 'pad' of paper.",
+                    am: "ለወረቀቶች መጣበቂያ 'pad' የሚለው ቃል ጥቅም ላይ ይውላል።"
+                }
+            },
+            {
+                id: 24,
+                activity: 2,
+                type: "single-choice",
+                prompt: "a ..................... of wolves",
+                translation: "የተኩላዎች (wolves) ..............",
+                options: ["pack", "herd", "colony", "flock", "school", "pride"],
+                answer: "pack",
+                explanation: {
+                    en: "Like wild dogs, wolves run, live, and hunt collectively in a highly structure 'pack'.",
+                    am: "እንደ ውሾች ሁሉ የተኩላዎች ስብስብም 'pack' (መንጋ) ተብሎ ይጠራል።"
+                }
+            },
+
+            // Activity 3 Integration (Paragraph-to-Sentences 25-30)
+            {
+                id: 25,
+                activity: 3,
+                type: "single-choice",
+                prompt: "Ethiopians have many things in common irrespective of differences. For example, they ...................... elderly people.",
+                translation: "ኢትዮጵያውያን ብዙ የጋራ እሴቶች አሏቸው። ለምሳሌ አዛውንቶችን / እድሜ ጠገብ ሰዎችን ..............።",
+                options: ["abiding", "respect", "host", "love", "creator", "greet"],
+                answer: "respect",
+                explanation: {
+                    en: "The correct verb is 'respect'. It is a deeply held societal custom in Ethiopia to honor and respect seniors.",
+                    am: "ትክክለኛው ቃል 'respect' (ያከብራሉ) ነው። ኢትዮጵያውያን አረጋውያንን ያከብራሉ።"
+                }
+            },
+            {
+                id: 26,
+                activity: 3,
+                type: "single-choice",
+                prompt: "They also ...................... guests and treat them very well.",
+                translation: "እንዲሁም እንግዶችን .............. ፣ በጥሩ ሁኔታም ያስተናግዳሉ።",
+                options: ["abiding", "respect", "host", "love", "creator", "greet"],
+                answer: "host",
+                explanation: {
+                    en: "The proper verb is 'host'. Ethiopians are globally recognized for their deep culture of welcoming and hosting travelers and guests.",
+                    am: "ትክክለኛው ቃል 'host' (ያስተናግዳሉ/እንግዳ ይቀበላሉ) የሚለው ነው።"
+                }
+            },
+            {
+                id: 27,
+                activity: 3,
+                type: "single-choice",
+                prompt: "It is a common cultural daily practice that Ethiopians ...................... each other every day.",
+                translation: "ኢትዮጵያውያን በየቀኑ እርስ በእርስ መተላለፍ ወይም .............. የተለመደ ባህላዊ ተግባራቸው ነው።",
+                options: ["abiding", "respect", "host", "love", "creator", "greet"],
+                answer: "greet",
+                explanation: {
+                    en: "The missing behavior is to 'greet' one another. Daily respectful greetings are standard social etiquette.",
+                    am: "ትክክለኛው ቃል 'greet' (ሰላምታ ይለዋወጣሉ) ነው።"
+                }
+            },
+            {
+                id: 28,
+                activity: 3,
+                type: "single-choice",
+                prompt: "They are proud and ...................... their country.",
+                translation: "እነሱ ኮርተው አገራቸውን ..............።",
+                options: ["abiding", "respect", "host", "love", "creator", "greet"],
+                answer: "love",
+                explanation: {
+                    en: "The matching verb to convey high emotional attachment to one's nation is to 'love' their country.",
+                    am: "አገራቸውን በጥልቅ ስለሚወዱ 'love' (ይወዳሉ) የሚለው ቃል ይስማማል።"
+                }
+            },
+            {
+                id: 29,
+                activity: 3,
+                type: "single-choice",
+                prompt: "Moreover, most Ethiopians respect their ......................",
+                translation: "በተጨማሪም አብዛኞቹ ኢትዮጵያውያን .............. ያከብራሉ።",
+                options: ["abiding", "respect", "host", "love", "creator", "greet"],
+                answer: "creator",
+                explanation: {
+                    en: "As a highly spiritual society, most Ethiopians respect and revere their 'creator' (God).",
+                    am: "እምነት ትልቅ ቦታ ስላለው አብዛኞቹ ኢትዮጵያውያን ፈጣሪያቸውን 'creator' ያከብራሉ።"
+                }
+            },
+            {
+                id: 30,
+                activity: 3,
+                type: "single-choice",
+                prompt: "...and they are law-...................... people.",
+                translation: "እና እነሱ ሕግን .............. ህዝቦች ናቸው።",
+                options: ["abiding", "respect", "host", "love", "creator", "greet"],
+                answer: "abiding",
+                explanation: {
+                    en: "The compound adjective is 'law-abiding', meaning citizens who obey legislation and maintain civic order.",
+                    am: "ህግን የሚያከብሩ ሰላማዊ ህዝቦች መሆናቸውን ለመግለጽ 'law-abiding' (ህግ አክባሪ) የሚለው ቃል ይገባል።"
+                }
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // Application Orchestrator State Variables
+        // ---------------------------------------------------------
+        let studentName = "";
+        let studentId = "";
+        let currentIndex = 0;
+        let answersState = {}; // questionId -> { selected: string, correct: boolean, timestamp: date }
+        let ttsEnabled = true;
+
+        // ---------------------------------------------------------
+        // Initialization & DOM Setup
+        // ---------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initialize lucide icons
+            lucide.createIcons();
+            
+            // Set up all event triggers
+            setupEventBindings();
+            
+            // Trigger pre-loading welcome voice cue safely
+            setTimeout(() => {
+                triggerNarration("Welcome to the Grade Four English assessment. Please enter your name and student ID in the boxes below, then click begin to start.");
+            }, 800);
+        });
+
+        // ---------------------------------------------------------
+        // Event Listeners Binding
+        // ---------------------------------------------------------
+        function setupEventBindings() {
+            // Global TTS toggle button
+            document.getElementById('tts-global-toggle').addEventListener('click', toggleTtsMode);
+
+            // Start Quiz Button
+            document.getElementById('btn-start').addEventListener('click', handleQuizStart);
+
+            // Question Audio Narration Trigger
+            document.getElementById('tts-speak-question').addEventListener('click', speakCurrentQuestion);
+
+            // Navigation Controls
+            document.getElementById('btn-back').addEventListener('click', navigatePrevious);
+            document.getElementById('btn-next').addEventListener('click', navigateNext);
+            document.getElementById('btn-skip').addEventListener('click', navigateSkip);
+
+            // Score Transmit and Reset actions
+            document.getElementById('btn-email-submission').addEventListener('click', handleEmailSubmission);
+            document.getElementById('btn-restart-quiz').addEventListener('click', handleQuizReset);
+        }
+
+        // ---------------------------------------------------------
+        // UI & Flow Control Modules
+        // ---------------------------------------------------------
+        function handleQuizStart() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const idInput = document.getElementById('student-id').value.trim();
+            const errorLabel = document.getElementById('reg-error');
+
+            if (!nameInput || !idInput) {
+                errorLabel.classList.remove('hidden');
+                triggerNarration("Please fill out both your full name and identification number to activate the quiz module.");
+                return;
+            }
+
+            errorLabel.classList.add('hidden');
+            studentName = nameInput;
+            studentId = idInput;
+
+            // Transition sections
+            document.getElementById('step-registration').classList.add('hidden');
+            document.getElementById('step-quiz').classList.remove('hidden');
+
+            currentIndex = 0;
+            answersState = {};
+            loadQuestion(currentIndex);
+        }
+
+        function loadQuestion(index) {
+            const question = QUESTIONS[index];
+            if (!question) return;
+
+            // Update Progress Tracking
+            const progressPercent = Math.round((index / QUESTIONS.length) * 100);
+            document.getElementById('q-number-badge').textContent = `Question ${index + 1}/${QUESTIONS.length}`;
+            document.getElementById('progress-percentage').textContent = `${progressPercent}% Done`;
+            document.getElementById('progress-bar-fill').style.width = `${progressPercent}%`;
+
+            // Adjust Badge label based on current activity category
+            const sectionBadge = document.getElementById('section-badge');
+            if (question.activity === 1) {
+                sectionBadge.textContent = "Activity 1: Fill the Sentences";
+            } else if (question.activity === 2) {
+                sectionBadge.textContent = "Activity 2: Collective Noun Pairs";
+            } else {
+                sectionBadge.textContent = "Activity 3: Shared Ethiopian Values";
+            }
+
+            // Load Word Bank conditionally
+            const wordBankCard = document.getElementById('question-wordbank-card');
+            const wordBankList = document.getElementById('wordbank-list');
+            if (question.activity === 1) {
+                wordBankCard.classList.remove('hidden');
+                wordBankList.innerHTML = `
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">crowd (ህዝብ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">pad (ማስታወሻ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">box (ሳጥን)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">herd (መንጋ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">pack (ጥቅል)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">colony (ሰፈር)</span>
+                `;
+            } else if (question.activity === 2) {
+                wordBankCard.classList.remove('hidden');
+                wordBankList.innerHTML = `
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">swarm (ንብ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">team (ቡድን)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">troop (ጦጣ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">school (አሳ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">pride (አንበሳ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">pad (ወረቀት)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">pack (ውሻ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">herd (ላም)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">flock (ወፍ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">colony (ጉንዳን)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">class (ክፍል)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">bunch (ወይን)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">box (ሳጥን)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">band (ባንድ)</span>
+                `;
+            } else {
+                // Activity 3
+                wordBankCard.classList.remove('hidden');
+                wordBankList.innerHTML = `
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">abiding (ህግ አክባሪ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">respect (ያከብራሉ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">host (ያስተናግዳሉ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">love (ይወዳሉ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">creator (ፈጣሪ)</span>
+                    <span class="px-2 py-1 bg-white border border-amber-200 rounded-lg">greet (ሰላምታ)</span>
+                `;
+            }
+
+            // Populate text targets
+            document.getElementById('question-prompt').textContent = question.prompt;
+            document.getElementById('question-translation').textContent = question.translation;
+
+            // Render Option Selection Grid
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = "";
+
+            const previousAnswer = answersState[question.id];
+
+            question.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = "flex items-center justify-between p-4 rounded-2xl border text-left font-semibold text-sm transition-all ";
+                
+                // Set baseline state classes
+                if (previousAnswer) {
+                    if (opt === question.answer) {
+                        btn.className += "bg-emerald-50 border-emerald-400 text-emerald-900 ring-2 ring-emerald-100";
+                    } else if (previousAnswer.selected === opt && opt !== question.answer) {
+                        btn.className += "bg-rose-50 border-rose-300 text-rose-950 ring-2 ring-rose-100";
+                    } else {
+                        btn.className += "bg-slate-50/50 border-slate-200 text-slate-400 cursor-not-allowed";
+                    }
+                    btn.disabled = true;
+                } else {
+                    btn.className += "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 text-slate-700 active:scale-[0.99]";
+                    btn.addEventListener('click', () => handleOptionSelection(opt));
+                }
+
+                // Internal text layout
+                btn.innerHTML = `
+                    <span class="tracking-wide">${opt}</span>
+                    <div class="option-indicator w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center">
+                        ${previousAnswer && opt === question.answer ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>' : ''}
+                        ${previousAnswer && previousAnswer.selected === opt && opt !== question.answer ? '<i data-lucide="x" class="w-3.5 h-3.5 text-rose-600"></i>' : ''}
+                    </div>
+                `;
+                grid.appendChild(btn);
+            });
+
+            // Adjust navigation state display elements
+            const backBtn = document.getElementById('btn-back');
+            if (index === 0) {
+                backBtn.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                backBtn.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            // Adjust "Next" text label at the final boundary
+            const nextText = document.getElementById('btn-next-text');
+            if (index === QUESTIONS.length - 1) {
+                nextText.textContent = "Finish Evaluation";
+            } else {
+                nextText.textContent = "Next";
+            }
+
+            // Display Instant Feedback Card if already answered
+            const feedbackCard = document.getElementById('instant-feedback');
+            if (previousAnswer) {
+                feedbackCard.classList.remove('hidden');
+                
+                const isCorrect = previousAnswer.correct;
+                const feedbackIconBg = document.getElementById('feedback-icon-bg');
+                const feedbackIcon = document.getElementById('feedback-icon');
+                const feedbackTitle = document.getElementById('feedback-title');
+
+                if (isCorrect) {
+                    feedbackCard.className = "rounded-2xl p-4 border border-emerald-200 bg-emerald-50/60 transition-all duration-300";
+                    feedbackIconBg.className = "p-2 rounded-xl text-white bg-emerald-500";
+                    feedbackIcon.setAttribute('data-lucide', 'check');
+                    feedbackTitle.className = "font-bold text-sm text-emerald-800";
+                    feedbackTitle.textContent = "Correct Answer Selected!";
+                } else {
+                    feedbackCard.className = "rounded-2xl p-4 border border-rose-200 bg-rose-50/60 transition-all duration-300";
+                    feedbackIconBg.className = "p-2 rounded-xl text-white bg-rose-500";
+                    feedbackIcon.setAttribute('data-lucide', 'alert-triangle');
+                    feedbackTitle.className = "font-bold text-sm text-rose-800";
+                    feedbackTitle.textContent = `Incorrect. The correct answer is: ${question.answer}`;
+                }
+
+                document.getElementById('feedback-desc-en').textContent = question.explanation.en;
+                document.getElementById('feedback-desc-am').textContent = question.explanation.am;
+                
+                // Re-initialize dynamic indicators inside injected markup
+                lucide.createIcons();
+            } else {
+                feedbackCard.classList.add('hidden');
+            }
+
+            // Auto-speak question text in British Voice on loading
+            speakCurrentQuestion(false);
+        }
+
+        // ---------------------------------------------------------
+        // Grading & Interactive Evaluation Engine
+        // ---------------------------------------------------------
+        function handleOptionSelection(selectedOption) {
+            const question = QUESTIONS[currentIndex];
+            if (answersState[question.id]) return; // Guard against multi-click overwrite
+
+            const isCorrect = selectedOption === question.answer;
+            answersState[question.id] = {
+                selected: selectedOption,
+                correct: isCorrect,
+                timestamp: new Date()
+            };
+
+            // Re-render immediately to show visual cues, block other buttons, and display instant evaluation
+            loadQuestion(currentIndex);
+
+            // Synthesize diagnostic narration
+            const feedbackNarration = isCorrect 
+                ? `Correct! ${question.explanation.en}`
+                : `Incorrect. The correct answer is ${question.answer}. ${question.explanation.en}`;
+            
+            triggerNarration(feedbackNarration);
+        }
+
+        function navigateNext() {
+            if (currentIndex < QUESTIONS.length - 1) {
+                currentIndex++;
+                loadQuestion(currentIndex);
+            } else {
+                // Final boundary reached: Process summary report card and transition
+                renderReportCard();
+            }
+        }
+
+        function navigatePrevious() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadQuestion(currentIndex);
+            }
+        }
+
+        function navigateSkip() {
+            const question = QUESTIONS[currentIndex];
+            if (!answersState[question.id]) {
+                // Record explicit skip
+                answersState[question.id] = {
+                    selected: "SKIPPED",
+                    correct: false,
+                    timestamp: new Date()
+                };
+            }
+            navigateNext();
+        }
+
+        // ---------------------------------------------------------
+        // Results Dashboard Generator
+        // ---------------------------------------------------------
+        function renderReportCard() {
+            // Calculate statistical distribution
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let skippedCount = 0;
+
+            QUESTIONS.forEach((q) => {
+                const ans = answersState[q.id];
+                if (!ans || ans.selected === "SKIPPED") {
+                    skippedCount++;
+                } else if (ans.correct) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+            });
+
+            // Set state elements
+            document.getElementById('result-student-name').textContent = studentName;
+            document.getElementById('result-student-id').textContent = studentId;
+            document.getElementById('result-score').textContent = correctCount;
+            document.getElementById('result-total').textContent = QUESTIONS.length;
+            
+            const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+            document.getElementById('result-percentage').textContent = `${pct}%`;
+
+            // Statistics indicators
+            document.getElementById('stat-correct').textContent = `${correctCount} Correct`;
+            document.getElementById('stat-incorrect').textContent = `${incorrectCount} Errors`;
+            document.getElementById('stat-skipped').textContent = `${skippedCount} Skipped`;
+
+            // Render descriptive review cards
+            const listContainer = document.getElementById('results-review-list');
+            listContainer.innerHTML = "";
+
+            QUESTIONS.forEach((q) => {
+                const ans = answersState[q.id];
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl border text-xs sm:text-sm space-y-2 ";
+
+                let statusBadge = "";
+                if (!ans || ans.selected === "SKIPPED") {
+                    card.className += "bg-slate-50 border-slate-200";
+                    statusBadge = `<span class="px-2 py-0.5 bg-slate-200 text-slate-700 font-bold rounded text-[10px] uppercase">Skipped</span>`;
+                } else if (ans.correct) {
+                    card.className += "bg-emerald-50/40 border-emerald-200";
+                    statusBadge = `<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded text-[10px] uppercase">Correct</span>`;
+                } else {
+                    card.className += "bg-rose-50/40 border-rose-200";
+                    statusBadge = `<span class="px-2 py-0.5 bg-rose-100 text-rose-800 font-bold rounded text-[10px] uppercase">Incorrect</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-400">Question ${q.id}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="font-bold text-slate-800 mt-1">${q.prompt}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-100 mt-1">
+                        <div>
+                            <span class="text-slate-400 font-semibold block uppercase tracking-wider text-[9px]">Your Answer</span>
+                            <span class="font-bold text-slate-700">${ans ? ans.selected : "No answer registered"}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 font-semibold block uppercase tracking-wider text-[9px]">Correct Choice</span>
+                            <span class="font-bold text-emerald-700">${q.answer}</span>
+                        </div>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            // Swap section states
+            document.getElementById('step-quiz').classList.add('hidden');
+            document.getElementById('step-results').classList.remove('hidden');
+
+            // Play final celebratory feedback narration
+            triggerNarration(`Evaluation complete. ${studentName}, you scored ${correctCount} out of ${QUESTIONS.length}. Please make sure to send your grades directly to your instructor.`);
+        }
+
+        // ---------------------------------------------------------
+        // Secure Email Transmission System
+        // ---------------------------------------------------------
+        function handleEmailSubmission() {
+            let correctCount = 0;
+            QUESTIONS.forEach((q) => {
+                const ans = answersState[q.id];
+                if (ans && ans.correct) correctCount++;
+            });
+
+            const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+
+            // Construct structured payload readable for administrative tracking
+            const emailTarget = "mesayferedegn2@gmail.com";
+            const subject = `[Grade 4 English Quiz] Results: ${studentName} - ID: ${studentId}`;
+            
+            let bodyText = `Interactive Quiz Results & Grading Log\n`;
+            bodyText += `==============================================\n`;
+            bodyText += `Student Name: ${studentName}\n`;
+            bodyText += `Student ID:   ${studentId}\n`;
+            bodyText += `Date Checked: ${new Date().toLocaleString()}\n`;
+            bodyText += `----------------------------------------------\n`;
+            bodyText += `Overall Score:   ${correctCount} / ${QUESTIONS.length} (${pct}%)\n`;
+            bodyText += `==============================================\n\n`;
+            bodyText += `Detailed Item Breakdown:\n`;
+
+            QUESTIONS.forEach((q) => {
+                const ans = answersState[q.id];
+                const val = ans ? ans.selected : "N/A";
+                const isCorrect = (ans && ans.correct) ? "✓ Correct" : "✗ Incorrect";
+                bodyText += `Q${q.id}: Prompt: "${q.prompt}"\n`;
+                bodyText += `    - Submitted: "${val}"\n`;
+                bodyText += `    - Correct:   "${q.answer}"\n`;
+                bodyText += `    - Evaluation: ${isCorrect}\n\n`;
+            });
+
+            bodyText += `\nReport generated by grade 4 student tracking interface.`;
+
+            // Universal execution safe mailto protocol
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedBody = encodeURIComponent(bodyText);
+            const mailtoUrl = `mailto:${emailTarget}?subject=${encodedSubject}&body=${encodedBody}`;
+
+            // Execute client command to invoke external email program
+            window.location.href = mailtoUrl;
+        }
+
+        function handleQuizReset() {
+            // Restore clean state parameters
+            studentName = "";
+            studentId = "";
+            currentIndex = 0;
+            answersState = {};
+
+            document.getElementById('student-name').value = "";
+            document.getElementById('student-id').value = "";
+
+            document.getElementById('step-results').classList.add('hidden');
+            document.getElementById('step-registration').classList.remove('hidden');
+
+            triggerNarration("Quiz reset successfully. Please input your registration credentials to retry.");
+        }
+
+        // ---------------------------------------------------------
+        // Core Audio & British Accent TTS Synthesis Module
+        // ---------------------------------------------------------
+        function toggleTtsMode() {
+            ttsEnabled = !ttsEnabled;
+            const btn = document.getElementById('tts-global-toggle');
+            const icon = document.getElementById('tts-icon');
+            const txt = document.getElementById('tts-status-text');
+
+            if (ttsEnabled) {
+                btn.className = "p-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors flex items-center space-x-1";
+                icon.setAttribute('data-lucide', 'volume-2');
+                txt.textContent = "Narrator Active";
+                triggerNarration("Narration voice enabled.");
+            } else {
+                btn.className = "p-2 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors flex items-center space-x-1";
+                icon.setAttribute('data-lucide', 'volume-x');
+                txt.textContent = "Voice Muted";
+                // Cancel active audio
+                const audio = document.getElementById('tts-audio');
+                audio.pause();
+                audio.src = "";
+            }
+            lucide.createIcons();
+        }
+
+        function speakCurrentQuestion(userTriggered = true) {
+            const question = QUESTIONS[currentIndex];
+            if (!question) return;
+
+            // Formulate British Narrator script
+            const speechText = `Question number ${question.id}. Complete the phrase. ${question.prompt}`;
+            
+            // If auto-triggered on page load, respect user settings
+            if (!userTriggered && !ttsEnabled) return;
+            
+            triggerNarration(speechText);
+        }
+
+        /**
+         * Orchestrates calls to the Gemini TTS engine using exponential backoff error handling
+         */
+        async function triggerNarration(phraseText) {
+            if (!ttsEnabled) return;
+
+            // Configure request details for Gemini 2.5 TTS
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            
+            // Adjust system instruction to construct a golden British accent voice archetype
+            const payload = {
+                contents: [{
+                    parts: [{
+                        text: `Read this phrase in a warm, resonant, clear British accent of a gentleman. Pronounce each collective noun with extra clarity and pauses. Here is the text: "${phraseText}"`
+                    }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: {
+                                voiceName: "Kore" // High definition golden baritone profile
+                            }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const maxRetries = 5;
+            let currentDelay = 1000; // start with 1 second
+
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP status response error: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const audioBase64 = result.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                    const mimeType = result.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType || "audio/L16";
+
+                    if (!audioBase64) {
+                        throw new Error("Empty audio stream payload detected.");
+                    }
+
+                    // Extract sample rate from mimeType if available, e.g. "audio/L16;rate=24000"
+                    let sampleRate = 24000;
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    if (rateMatch && rateMatch[1]) {
+                        sampleRate = parseInt(rateMatch[1], 10);
+                    }
+
+                    // Decode base64 bytes to array buffer
+                    const rawBinary = window.atob(audioBase64);
+                    const rawLength = rawBinary.length;
+                    const buffer = new ArrayBuffer(rawLength);
+                    const view = new Uint8Array(buffer);
+                    for (let i = 0; i < rawLength; i++) {
+                        view[i] = rawBinary.charCodeAt(i);
+                    }
+
+                    // Convert raw PCM L16 (16-bit signed integer) to valid WAV format for standard audio element playback
+                    const wavBlob = convertPcmToWav(buffer, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    // Inject to audio element
+                    const audioPlayer = document.getElementById('tts-audio');
+                    audioPlayer.src = audioUrl;
+                    audioPlayer.play().catch(e => console.log("User interaction required prior to audio playback."));
+                    
+                    // Success! Exit execution flow
+                    return;
+
+                } catch (error) {
+                    if (attempt === maxRetries) {
+                        console.error("Narration could not be completed after maximum backoff retries.");
+                        break;
+                    }
+                    // Apply exponential backoff delay before next retry
+                    await new Promise(resolve => setTimeout(resolve, currentDelay));
+                    currentDelay *= 2; // double delay for next cycle
+                }
+            }
+        }
+
+        /**
+         * Decodes raw PCM 16-bit sound data and adds a clean WAV container header for secure cross-browser support
+         */
+        function convertPcmToWav(pcmBuffer, sampleRate) {
+            const buffer = new Uint8Array(pcmBuffer);
+            const wavHeader = new ArrayBuffer(44);
+            const view = new DataView(wavHeader);
+
+            // "RIFF" chunk descriptor
+            view.setUint32(0, 0x52494646, false); // Big endian "RIFF"
+            view.setUint32(4, 36 + buffer.length, true); // chunk size (little endian)
+            view.setUint32(8, 0x57415645, false); // "WAVE" format
+
+            // "fmt " sub-chunk
+            view.setUint32(12, 0x666d7420, false); // "fmt " identifier
+            view.setUint32(16, 16, true); // sub-chunk size is 16
+            view.setUint16(20, 1, true); // Audio format PCM is 1
+            view.setUint16(22, 1, true); // Mono channel is 1
+            view.setUint32(24, sampleRate, true); // sample rate
+            view.setUint32(28, sampleRate * 2, true); // byte rate (sample rate * block align)
+            view.setUint16(32, 2, true); // block align (channels * bytes per sample)
+            view.setUint16(34, 16, true); // bits per sample (16)
+
+            // "data" sub-chunk
+            view.setUint32(36, 0x64617461, false); // "data" identifier
+            view.setUint32(40, buffer.length, true); // chunk length
+
+            // Combine wav header and raw binary PCM samples
+            const blobParts = [wavHeader, buffer];
+            return new Blob(blobParts, { type: 'audio/wav' });
+        }
+    </script>
+</body>
+</html>
